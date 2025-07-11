@@ -98,36 +98,36 @@ receivers:
             enabled: true
           system.processes.created:
             enabled: true
-      process:
-        metrics:
-          process.cpu.time:
-            enabled: true
-          process.disk.io:
-            enabled: true
-          process.memory.usage:
-            enabled: true
-          process.memory.virtual:
-            enabled: true
-          process.context_switches:
-            enabled: true
-          process.cpu.utilization:
-            enabled: true
-          process.disk.operations:
-            enabled: true
-          process.handles:
-            enabled: false # Windows only
-          process.memory.utilization:
-            enabled: true
-          process.open_file_descriptors:
-            enabled: true
-          process.paging.faults:
-            enabled: true
-          process.signals_pending:
-            enabled: true
-          process.threads:
-            enabled: true
-          process.uptime:
-            enabled: true
+      # process:
+      #   metrics:
+      #     process.cpu.time:
+      #       enabled: true
+      #     process.disk.io:
+      #       enabled: true
+      #     process.memory.usage:
+      #       enabled: true
+      #     process.memory.virtual:
+      #       enabled: true
+      #     process.context_switches:
+      #       enabled: true
+      #     process.cpu.utilization:
+      #       enabled: true
+      #     process.disk.operations:
+      #       enabled: true
+      #     process.handles:
+      #       enabled: false # Windows only
+      #     process.memory.utilization:
+      #       enabled: true
+      #     process.open_file_descriptors:
+      #       enabled: true
+      #     process.paging.faults:
+      #       enabled: true
+      #     process.signals_pending:
+      #       enabled: true
+      #     process.threads:
+      #       enabled: true
+      #     process.uptime:
+      #       enabled: true
 
 processors:
   resourcedetection/system:
