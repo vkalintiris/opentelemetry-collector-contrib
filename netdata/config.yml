@@ -160,11 +160,11 @@ service:
                 protocol: grpc
                 endpoint: localhost:21213
   pipelines:
-    # metrics:
-    #   receivers: [hostmetrics]
-    #   processors: [resourcedetection/system]
-    #   exporters: [otlp, file]
-    logs:
-      receivers: [journald]
+    metrics:
+      receivers: [hostmetrics]
       processors: [resourcedetection/system]
-      exporters: [otlp]
+      exporters: [otlp, file]
+    # logs:
+    #   receivers: [journald]
+    #   processors: [resourcedetection/system]
+    #   exporters: [otlp]

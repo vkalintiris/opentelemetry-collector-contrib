@@ -47,3 +47,5 @@ internal/tools/testresults/*
 go.work*
 
 /result
+
+otel.log
