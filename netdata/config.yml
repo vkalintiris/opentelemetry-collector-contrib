@@ -1,14 +1,18 @@
 receivers:
+  journald:
+    directory: /var/log/journal
+    units: ["*"]
+    priority: info
   prometheus:
     config:
       scrape_configs:
         - job_name: 'node_exporter'
           static_configs:
             - targets: ['localhost:9100']
-          scrape_interval: 10s
+          scrape_interval: 1s
           metrics_path: /metrics
   hostmetrics:
-    collection_interval: 10s
+    collection_interval: 1s
     scrapers:
       cpu:
         metrics:
@@ -156,7 +160,11 @@ service:
                 protocol: grpc
                 endpoint: localhost:21213
   pipelines:
-    metrics:
-      receivers: [hostmetrics]
+    # metrics:
+    #   receivers: [hostmetrics]
+    #   processors: [resourcedetection/system]
+    #   exporters: [otlp, file]
+    logs:
+      receivers: [journald]
       processors: [resourcedetection/system]
-      exporters: [otlp, file]
+      exporters: [otlp]
