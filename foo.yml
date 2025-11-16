@@ -1,0 +1,78 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: localhost:4317
+
+processors:
+  batch:
+    timeout: 1s
+    send_batch_size: 10
+
+exporters:
+  debug:
+    verbosity: detailed
+    sampling_initial: 5
+    sampling_thereafter: 200
+  
+  otlp/endpoint1:
+    endpoint: localhost:4318
+    tls:
+      insecure: true
+  
+  otlp/endpoint2:
+    endpoint: localhost:4319
+    tls:
+      insecure: true
+
+  otlp/endpoint3:
+    endpoint: localhost:4320
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    # traces:
+    #   receivers: [otlp]
+    #   processors: [batch]
+    #   exporters: [debug, otlp/endpoint1, otlp/endpoint2, otlp/endpoint3]
+    # metrics:
+    #   receivers: [otlp]
+    #   processors: [batch]
+    #   exporters: [debug, otlp/endpoint1, otlp/endpoint2, otlp/endpoint3]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp/endpoint1, otlp/endpoint2, otlp/endpoint3]
+
+# receivers:
+#   otlp:
+#     protocols:
+#       grpc:
+#         endpoint: localhost:4317
+
+# processors:
+#   batch:
+#     timeout: 1s
+#     send_batch_size: 10
+
+# exporters:
+#   debug:
+#     verbosity: detailed
+#     sampling_initial: 5
+#     sampling_thereafter: 200
+
+# service:
+#   pipelines:
+#     traces:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [debug]
+#     metrics:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [debug]
+#     logs:
+#       receivers: [otlp]
+#       processors: [batch]
+#       exporters: [debug]

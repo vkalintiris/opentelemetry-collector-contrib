@@ -142,7 +142,7 @@ processors:
 
 exporters:
   otlp:
-    endpoint: localhost:21213
+    endpoint: localhost:4317
     tls:
       insecure: true
   file:
@@ -162,8 +162,7 @@ service:
   pipelines:
     metrics:
       receivers: [hostmetrics]
-      processors: [resourcedetection/system]
-      exporters: [otlp, file]
+      exporters: [otlp]
     # logs:
     #   receivers: [journald]
     #   processors: [resourcedetection/system]
