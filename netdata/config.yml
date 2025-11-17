@@ -142,7 +142,7 @@ processors:
 
 exporters:
   otlp:
-    endpoint: localhost:4317
+    endpoint: localhost:4320
     tls:
       insecure: true
   file:
